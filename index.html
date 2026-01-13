@@ -1,0 +1,716 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="0G DA - Data Availability Built for AI at Scale. 50 Gbps throughput for AI workloads, rollups, and modern data-intensive applications.">
+    <title>0G DA - Data Availability Built for AI at Scale</title>
+
+    <!-- Google Analytics (GA4) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-9EDXBFBC1K"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag(){dataLayer.push(arguments);}
+        gtag('js', new Date());
+        gtag('config', 'G-9EDXBFBC1K', {
+            page_title: document.title,
+            page_location: window.location.href,
+            send_page_view: true
+        });
+    </script>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Chart.js for sparklines -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Shared Styles -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/components/navbar.css">
+    <link rel="stylesheet" href="css/components/hero.css">
+    <link rel="stylesheet" href="css/components/sections.css">
+    <link rel="stylesheet" href="css/components/cards.css">
+    <link rel="stylesheet" href="css/components/metrics.css">
+    <link rel="stylesheet" href="css/components/accordion.css">
+    <link rel="stylesheet" href="css/components/footer.css">
+    <link rel="stylesheet" href="css/components/modal.css">
+    <link rel="stylesheet" href="css/utilities/animations.css">
+    <link rel="stylesheet" href="css/utilities/responsive.css">
+
+    <!-- Product-specific Styles -->
+    <link rel="stylesheet" href="css/da.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <a href="https://0gstorage.ai" class="nav-logo">
+                <img src="assets/images/DA.png" alt="0G DA" class="logo-img" />
+            </a>
+
+            <div class="nav-links" id="navLinks">
+                <a href="#features" class="nav-link">Features</a>
+                <a href="#architecture" class="nav-link">Architecture</a>
+                <a href="https://docs.0g.ai/concepts/da" class="nav-link" target="_blank">Docs</a>
+            </div>
+
+            <div class="nav-actions">
+                <a href="https://docs.0g.ai/developer-hub/building-on-0g/da-integration" class="btn btn-primary" target="_blank">
+                    <i class="fa-solid fa-layer-group"></i>
+                    Explore DA
+                </a>
+                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <!-- Dotted Background Pattern -->
+        <div class="hero-dotted-bg"></div>
+
+        <div class="container hero-content">
+            <div class="hero-text">
+                <h1 class="hero-title animate-fade-up">
+                    Data Availability<br>
+                    <span class="gradient-text">Built for AI at Scale</span>
+                </h1>
+                <p class="hero-subtitle animate-fade-up delay-1">
+                    The fastest data availability layer for AI workloads, rollups, and data-intensive applications. Publish data with cryptographic guarantees at unprecedented scale.
+                </p>
+                <div class="hero-ctas animate-fade-up delay-2">
+                    <a href="https://docs.0g.ai/concepts/da" class="btn btn-hero-primary btn-lg" target="_blank">
+                        Read Docs
+                    </a>
+                    <a href="https://docs.0g.ai/developer-hub/building-on-0g/da-integration" class="btn btn-hero-secondary btn-lg" target="_blank">
+                        Explore DA
+                    </a>
+                </div>
+            </div>
+
+            <div class="hero-visual animate-fade-up delay-3">
+                <div class="hero-illustration">
+                    <img src="assets/images/Illustration.png" alt="0G DA - Data Availability Layer" class="storage-illustration" />
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="section section-alt" id="problem">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2 class="section-title">Modern Systems have Outgrown Legacy DA</h2>
+            </div>
+
+            <div class="problem-grid">
+                <div class="problem-text animate-on-scroll">
+                    <p class="text-lg text-muted">
+                        <strong>AI systems and rollups are bottlenecked by data availability.</strong>
+                    </p>
+                    <p class="text-body text-muted">
+                        Ethereum calldata is expensive, and alternative DA layers lack the throughput for AI workloads and mass adoption. Modern systems need a solution that scales.
+                    </p>
+                </div>
+
+                <div class="problem-cards">
+                    <div class="problem-card animate-on-scroll">
+                        <div class="problem-icon">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <div class="problem-content">
+                            <h4>Throughput Limits</h4>
+                            <p>Existing DA solutions max out at megabits per second, throttling rollup scalability.</p>
+                        </div>
+                    </div>
+
+                    <div class="problem-card animate-on-scroll">
+                        <div class="problem-icon">
+                            <i class="fa-solid fa-coins"></i>
+                        </div>
+                        <div class="problem-content">
+                            <h4>High DA Costs</h4>
+                            <p>Posting data to Ethereum costs rollups millions annually, passed on to users.</p>
+                        </div>
+                    </div>
+
+                    <div class="problem-card animate-on-scroll">
+                        <div class="problem-icon">
+                            <i class="fa-solid fa-clock-rotate-left"></i>
+                        </div>
+                        <div class="problem-content">
+                            <h4>Slow Verification</h4>
+                            <p>Data availability proofs take too long, increasing finality times for L2 transactions.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="solution-banner animate-on-scroll">
+                <p class="solution-banner-text">
+                    <strong>0G DA shatters these limits.</strong> With 50 Gbps throughput, erasure coding, and KZG commitments, we deliver the data availability layer that AI systems and rollups need to truly scale.
+                </p>
+                <a href="#get-started" class="btn btn-primary btn-lg">
+                    <i class="fa-solid fa-arrow-right"></i>
+                    Integrate 0G DA
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI-Native Section -->
+    <section class="section" id="ai-native">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2 class="section-title">Built for AI-Native Systems</h2>
+                <p class="section-subtitle">Purpose-built data availability for the AI era. Handle massive data volumes that traditional DA layers simply can't support.</p>
+            </div>
+
+            <div class="ai-use-cases">
+                <div class="ai-use-case animate-on-scroll">
+                    <div class="ai-use-case-icon">
+                        <i class="fa-solid fa-brain"></i>
+                    </div>
+                    <h4>Model Training Data</h4>
+                    <p>Store and verify training datasets at scale. Ensure data integrity throughout the ML pipeline.</p>
+                </div>
+
+                <div class="ai-use-case animate-on-scroll">
+                    <div class="ai-use-case-icon">
+                        <i class="fa-solid fa-microchip"></i>
+                    </div>
+                    <h4>Inference Outputs</h4>
+                    <p>Log and verify AI inference results with cryptographic guarantees for audit trails.</p>
+                </div>
+
+                <div class="ai-use-case animate-on-scroll">
+                    <div class="ai-use-case-icon">
+                        <i class="fa-solid fa-robot"></i>
+                    </div>
+                    <h4>AI Agent Data</h4>
+                    <p>Verifiable data availability for autonomous agents operating across decentralized networks.</p>
+                </div>
+
+                <div class="ai-use-case animate-on-scroll">
+                    <div class="ai-use-case-icon">
+                        <i class="fa-solid fa-photo-film"></i>
+                    </div>
+                    <h4>Multimodal Content</h4>
+                    <p>Handle images, video, and other large media with throughput that matches AI workload demands.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Metrics Section -->
+    <section class="section section-alt" id="metrics">
+        <div class="container">
+            <div class="metrics-grid">
+                <div class="metric-card animate-on-scroll">
+                    <div class="metric-header">
+                        <span class="metric-label">Throughput</span>
+                    </div>
+                    <div class="metric-value">
+                        <span class="metric-number">50</span>
+                        <span class="metric-unit">Gbps</span>
+                    </div>
+                </div>
+
+                <div class="metric-card animate-on-scroll">
+                    <div class="metric-header">
+                        <span class="metric-label">Availability</span>
+                    </div>
+                    <div class="metric-value">
+                        <span class="metric-number">99.99</span>
+                        <span class="metric-unit">%</span>
+                    </div>
+                </div>
+
+                <div class="metric-card animate-on-scroll">
+                    <div class="metric-header">
+                        <span class="metric-label">Finality</span>
+                    </div>
+                    <div class="metric-value">
+                        <span class="metric-number">&lt;1</span>
+                        <span class="metric-unit">second</span>
+                    </div>
+                </div>
+
+                <div class="metric-card animate-on-scroll">
+                    <div class="metric-header">
+                        <span class="metric-label">Cheaper than Calldata</span>
+                    </div>
+                    <div class="metric-value">
+                        <span class="metric-number">10,000</span>
+                        <span class="metric-unit">x</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Capabilities Section -->
+    <section class="section" id="features">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2 class="section-title">Data Availability for the Modular Era</h2>
+                <p class="section-subtitle">0G DA provides the foundational data layer that enables rollups, validiums, and sovereign chains to scale without compromise.</p>
+            </div>
+
+            <div class="capabilities-table animate-on-scroll">
+                <div class="capability-row">
+                    <div class="capability-icon">
+                        <i class="fa-solid fa-rocket"></i>
+                    </div>
+                    <div class="capability-name">
+                        <h4>50 Gbps Throughput</h4>
+                    </div>
+                    <div class="capability-desc">
+                        <p>Stream large datasets, AI outputs, or application logs without hitting calldata ceilings.</p>
+                    </div>
+                </div>
+
+                <div class="capability-row">
+                    <div class="capability-icon">
+                        <i class="fa-solid fa-puzzle-piece"></i>
+                    </div>
+                    <div class="capability-name">
+                        <h4>Erasure Coding</h4>
+                    </div>
+                    <div class="capability-desc">
+                        <p>Your data stays accessible even when nodes go offline—no single point of failure.</p>
+                    </div>
+                </div>
+
+                <div class="capability-row">
+                    <div class="capability-icon">
+                        <i class="fa-solid fa-dice"></i>
+                    </div>
+                    <div class="capability-name">
+                        <h4>VRF Node Selection</h4>
+                    </div>
+                    <div class="capability-desc">
+                        <p>Unpredictable node assignment means no one can target or censor your data.</p>
+                    </div>
+                </div>
+
+                <div class="capability-row">
+                    <div class="capability-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div class="capability-name">
+                        <h4>Quorum Verification</h4>
+                    </div>
+                    <div class="capability-desc">
+                        <p>Independent verification from multiple nodes before your data is confirmed available.</p>
+                    </div>
+                </div>
+
+                <div class="capability-row">
+                    <div class="capability-icon">
+                        <i class="fa-solid fa-key"></i>
+                    </div>
+                    <div class="capability-name">
+                        <h4>KZG Commitments</h4>
+                    </div>
+                    <div class="capability-desc">
+                        <p>Verify any amount of data with a single compact proof—scales without bloat.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="section-cta animate-on-scroll">
+                <a href="https://docs.0g.ai/developer-hub/building-on-0g/da-deep-dive" class="btn btn-primary btn-lg" target="_blank">
+                    <i class="fa-solid fa-layer-group"></i>
+                    Explore DA Integration
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture Section -->
+    <section class="section section-alt" id="architecture">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2 class="section-title">How 0G DA Scales With Demand</h2>
+                <p class="section-subtitle">Handle massive data volumes without bottlenecks. Our architecture scales horizontally while maintaining cryptographic guarantees.</p>
+            </div>
+
+            <div class="architecture-grid">
+                <div class="architecture-card animate-on-scroll">
+                    <div class="architecture-card-header">
+                        <div class="architecture-icon">
+                            <i class="fa-solid fa-code-branch"></i>
+                        </div>
+                        <div class="architecture-label">
+                            <span class="label-tag">Dispersal</span>
+                            <h3>Erasure Coding</h3>
+                        </div>
+                    </div>
+                    <p class="architecture-desc">
+                        Transaction data is encoded using Reed-Solomon erasure coding, creating redundant chunks that can reconstruct the original data from any k-of-n pieces.
+                    </p>
+                    <ul class="architecture-features">
+                        <li>
+                            <i class="fa-solid fa-code-branch"></i>
+                            <div>
+                                <strong>Reed-Solomon Encoding</strong>
+                                <span>2D encoding provides efficient reconstruction with minimal overhead.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-network-wired"></i>
+                            <div>
+                                <strong>Distributed Storage</strong>
+                                <span>Chunks dispersed across VRF-selected storage nodes.</span>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="architecture-visual">
+                        <div class="erasure-flow">
+                            <!-- Original Data -->
+                            <div class="data-blob">
+                                <div class="blob-icon"><i class="fa-solid fa-file"></i></div>
+                                <span class="blob-label">Data</span>
+                            </div>
+
+                            <div class="encode-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+
+                            <!-- Encoded Grid -->
+                            <div class="chunk-grid">
+                                <div class="chunk filled"></div>
+                                <div class="chunk filled"></div>
+                                <div class="chunk filled"></div>
+                                <div class="chunk parity"></div>
+                                <div class="chunk filled"></div>
+                                <div class="chunk filled"></div>
+                                <div class="chunk parity"></div>
+                                <div class="chunk parity"></div>
+                                <div class="chunk parity"></div>
+                            </div>
+
+                            <div class="encode-arrow"><i class="fa-solid fa-arrow-right"></i></div>
+
+                            <!-- Distributed Nodes -->
+                            <div class="node-distribution">
+                                <div class="da-node"><i class="fa-solid fa-server"></i></div>
+                                <div class="da-node"><i class="fa-solid fa-server"></i></div>
+                                <div class="da-node"><i class="fa-solid fa-server"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="architecture-card animate-on-scroll">
+                    <div class="architecture-card-header">
+                        <div class="architecture-icon">
+                            <i class="fa-solid fa-certificate"></i>
+                        </div>
+                        <div class="architecture-label">
+                            <span class="label-tag">Verification</span>
+                            <h3>KZG Commitments</h3>
+                        </div>
+                    </div>
+                    <p class="architecture-desc">
+                        Kate-Zaverucha-Goldberg polynomial commitments allow compact proofs that data was correctly encoded and is available.
+                    </p>
+                    <ul class="architecture-features">
+                        <li>
+                            <i class="fa-solid fa-certificate"></i>
+                            <div>
+                                <strong>Polynomial Proofs</strong>
+                                <span>Constant-size proofs regardless of data size.</span>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fa-solid fa-bolt"></i>
+                            <div>
+                                <strong>Fast Verification</strong>
+                                <span>Verify data availability in milliseconds.</span>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="architecture-visual">
+                        <div class="commitment-flow">
+                            <!-- KZG Commitment -->
+                            <div class="commit-stage">
+                                <div class="commit-node">
+                                    <i class="fa-solid fa-lock"></i>
+                                </div>
+                                <span class="commit-label">KZG Commit</span>
+                            </div>
+
+                            <div class="commit-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+
+                            <!-- DA Certificate -->
+                            <div class="commit-stage">
+                                <div class="commit-node certificate">
+                                    <i class="fa-solid fa-certificate"></i>
+                                </div>
+                                <span class="commit-label">DA Certificate</span>
+                            </div>
+
+                            <div class="commit-arrow"><i class="fa-solid fa-arrow-down"></i></div>
+
+                            <!-- Published to L1 -->
+                            <div class="commit-stage">
+                                <div class="commit-node l1">
+                                    <i class="fa-brands fa-ethereum"></i>
+                                </div>
+                                <span class="commit-label">L1 Anchored</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Security Section -->
+    <section class="section" id="security">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2 class="section-title">Your Data: Available, Intact, Verifiable</h2>
+                <p class="section-subtitle">Multiple layers of cryptographic security ensure your data remains accessible, uncorrupted, and provable.</p>
+            </div>
+
+            <div class="security-grid">
+                <div class="security-card animate-on-scroll">
+                    <div class="security-icon">
+                        <i class="fa-solid fa-shield-halved"></i>
+                    </div>
+                    <h4>Always Available</h4>
+                    <p>Retrieve your data anytime, even during network disruptions. Erasure coding ensures resilience.</p>
+                </div>
+
+                <div class="security-card animate-on-scroll">
+                    <div class="security-icon">
+                        <i class="fa-solid fa-shuffle"></i>
+                    </div>
+                    <h4>Tamper-Proof</h4>
+                    <p>Randomized storage prevents coordinated attacks. No one can target or censor your data.</p>
+                </div>
+
+                <div class="security-card animate-on-scroll">
+                    <div class="security-icon">
+                        <i class="fa-solid fa-certificate"></i>
+                    </div>
+                    <h4>Verifiably Intact</h4>
+                    <p>Prove your data hasn't been altered with constant-size KZG proofs.</p>
+                </div>
+
+                <div class="security-card animate-on-scroll">
+                    <div class="security-icon">
+                        <i class="fa-solid fa-link"></i>
+                    </div>
+                    <h4>Ethereum-Backed</h4>
+                    <p>Your availability proofs inherit Ethereum's security through L1 anchoring.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Economic Model Section -->
+    <section class="section section-alt" id="economics">
+        <div class="container">
+            <div class="economics-content animate-on-scroll">
+                <div class="economics-text">
+                    <h2 class="section-title">Run a DA Storage Node</h2>
+                    <p class="text-lg text-muted">
+                        Contribute storage capacity to the 0G DA network and earn rewards for storing and serving data availability proofs.
+                    </p>
+                    <a href="https://docs.0g.ai/run-a-node/da-node" class="btn btn-primary btn-lg" target="_blank">
+                        <i class="fa-solid fa-hard-drive"></i>
+                        Learn About Node Rewards
+                    </a>
+                </div>
+                <div class="economics-visual">
+                    <div class="node-reward-flow">
+                        <div class="reward-node">
+                            <i class="fa-solid fa-hard-drive"></i>
+                            <span>Provision Storage</span>
+                        </div>
+                        <div class="reward-arrow">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                        <div class="reward-node">
+                            <i class="fa-solid fa-database"></i>
+                            <span>Store Blobs</span>
+                        </div>
+                        <div class="reward-arrow">
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </div>
+                        <div class="reward-node highlight">
+                            <i class="fa-solid fa-coins"></i>
+                            <span>Earn Rewards</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section section-alt" id="faq">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="faq-list">
+                <div class="faq-item animate-on-scroll">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>How does 0G DA compare to other DA layers?</span>
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>0G DA delivers 50 Gbps throughput - orders of magnitude faster than alternatives like Celestia or EigenDA. This enables rollups to process significantly more transactions without DA bottlenecks.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item animate-on-scroll">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>What rollups can integrate with 0G DA?</span>
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>0G DA supports all major rollup frameworks including Optimism, Arbitrum, Polygon, zkSync, and custom implementations. The integration is straightforward with our SDK and documentation.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item animate-on-scroll">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>How does erasure coding work?</span>
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Erasure coding transforms data into a larger set of encoded chunks where any subset of k chunks can reconstruct the original. This provides redundancy - data remains available even if some storage nodes fail.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item animate-on-scroll">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>What are KZG commitments?</span>
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>KZG (Kate-Zaverucha-Goldberg) commitments are polynomial commitments that create constant-size proofs of data availability. They enable efficient verification regardless of data size.</p>
+                    </div>
+                </div>
+
+                <div class="faq-item animate-on-scroll">
+                    <button class="faq-question" aria-expanded="false">
+                        <span>How do I run a DA storage node?</span>
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+                    <div class="faq-answer">
+                        <p>Provision storage capacity, stake the required tokens, and run the DA node software. You'll receive data chunks to store and earn rewards based on your storage contribution and uptime.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Build with 0G Section -->
+    <section class="section" id="get-started">
+        <div class="container">
+            <div class="section-header animate-on-scroll">
+                <h2 class="section-title">Scale Your Rollup with 0G DA</h2>
+                <p class="section-subtitle">Whether you're building a rollup, running infrastructure, or exploring data availability solutions, 0G DA is ready.</p>
+            </div>
+
+            <div class="cta-grid">
+                <div class="cta-card animate-on-scroll">
+                    <div class="cta-icon">
+                        <i class="fa-solid fa-layer-group"></i>
+                    </div>
+                    <h3>Rollup Teams</h3>
+                    <p>Integrate 0G DA for ultra-high throughput data availability.</p>
+                    <a href="https://docs.0g.ai/developer-hub/building-on-0g/da-deep-dive" class="btn btn-primary" target="_blank">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        Start Integration
+                    </a>
+                </div>
+
+                <div class="cta-card animate-on-scroll">
+                    <div class="cta-icon">
+                        <i class="fa-solid fa-hard-drive"></i>
+                    </div>
+                    <h3>Storage Providers</h3>
+                    <p>Run a DA storage node and earn rewards.</p>
+                    <a href="https://docs.0g.ai/run-a-node/da-node" class="btn btn-primary" target="_blank">
+                        <i class="fa-solid fa-arrow-right"></i>
+                        Run a Node
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="https://0gstorage.ai" class="footer-logo">
+                        <img src="assets/images/da-dark.png" alt="0G DA" class="footer-logo-img" />
+                    </a>
+                    <p class="footer-desc">Part of the 0G Stack: Storage · Chain · Compute · DA</p>
+                </div>
+
+                <div class="footer-links">
+                    <div class="footer-column">
+                        <h4>Products</h4>
+                        <a href="https://0gstorage.ai">Storage</a>
+                        <a href="https://0gchain.ai">Chain</a>
+                        <a href="https://0gcompute.ai">Compute</a>
+                        <a href="./">DA</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Developers</h4>
+                        <a href="https://docs.0g.ai" target="_blank">Documentation</a>
+                        <a href="https://github.com/0gfoundation" target="_blank">GitHub</a>
+                        <a href="https://docs.0g.ai/developer-hub/building-on-0g/da-integration" target="_blank">Explore DA</a>
+                    </div>
+                    <div class="footer-column">
+                        <h4>Community</h4>
+                        <a href="https://x.com/0G_labs" target="_blank">X</a>
+                        <a href="https://discord.com/invite/0glabs" target="_blank">Discord</a>
+                        <a href="https://hall.0g.ai/" target="_blank">Forum</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 0G Labs. All rights reserved.</p>
+                <div class="footer-social">
+                    <a href="https://x.com/0G_labs" target="_blank" aria-label="X">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+                    <a href="https://discord.com/invite/0glabs" target="_blank" aria-label="Discord">
+                        <i class="fa-brands fa-discord"></i>
+                    </a>
+                    <a href="https://github.com/0gfoundation" target="_blank" aria-label="GitHub">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/accordion.js"></script>
+</body>
+</html>
